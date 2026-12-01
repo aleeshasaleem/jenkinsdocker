@@ -17,7 +17,7 @@ pipeline {
                 echo 'Checking out code from GitHub'
 
                 git branch: 'main',
-                    url: 'https://github.com/rasmivijayanstc-dev/playwright-jenkin.git'
+                    url: 'https://github.com/aleeshasaleem/jenkinsdocker.git'
             }
         }
 
