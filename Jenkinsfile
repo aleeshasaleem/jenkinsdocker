@@ -39,7 +39,13 @@ pipeline {
                 bat 'mvn clean test'
             }
         }
-        
+        stage('Docker Check') {
+    		steps {
+		        bat 'where docker'
+		        bat 'docker --version'
+		        bat 'docker info'
+   			 }
+		}
         
 		stage('Docker Image Build') {
 		    steps {
