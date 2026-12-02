@@ -9,4 +9,8 @@ WORKDIR /app
 
 COPY . .
 
-CMD ["mvn", "clean", "test"]
+# Remove existing target folder during image build
+RUN rm -rf /app/target
+
+# Execute Maven tests without clean plugin
+CMD ["mvn", "test"]
