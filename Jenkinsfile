@@ -39,11 +39,18 @@ pipeline {
                 bat 'mvn clean test'
             }
         }
-        stage('Docker Check') {
+       /* stage('Docker Check') {
     		steps {
 		        bat 'where docker'
 		        bat 'docker --version'
-		        bat 'docker info'
+		        bat 'docker info'*/
+		        stage('Docker Check') {
+    		steps {
+        		bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+
+        		bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
+    		}
+		}
    			 }
 		}
         
