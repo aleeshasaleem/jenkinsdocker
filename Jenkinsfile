@@ -1,4 +1,5 @@
-pipeline {              
+pipeline {
+
     agent any
 
     tools {
@@ -28,58 +29,35 @@ pipeline {
             }
         }
 
-        stage('Install Playwright Browser') {
+        stage('Docker Check') {
             steps {
-                bat 'mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"'
+                bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+
+                bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
             }
         }
 
-        stage('Run Playwright Tests') {
+        stage('Docker Image Build') {
             steps {
-                bat 'mvn clean test'
+                bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t playwright-test-image .'
             }
         }
-       /* stage('Docker Check') {
-    		steps {
-		        bat 'where docker'
-		        bat 'docker --version'
-		        bat 'docker info'*/
-		        stage('Docker Check') {
-    		steps {
-        		bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
 
-        		bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
-    		}
-		}
-        
-		stage('Docker Image Build') {
-		    steps {
-		       // bat 'docker build -t playwright-test-image .'
-		       bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t playwright-test-image .'
-		    }
-		}
-		
-		stage('Run Playwright Tests in Docker') {
-		    /*steps {
-		       // bat 'docker run --rm -v "%CD%\\target:/app/target" playwright-test-image'
-		       //bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%CD%\\target:/app/target" playwright-test-image'*/
-		    stage('Run Playwright Tests in Docker') {
-   			 steps {
-        		bat '''
-            		if not exist target-docker mkdir target-docker
+        stage('Run Playwright Tests in Docker') {
+            steps {
+                bat '''
+                    if not exist target-docker mkdir target-docker
 
-           			 "C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%CD%\\target-docker:/app/target" playwright-test-image
-        		'''
- 		    }
-		   
-		}   
-        
+                    "C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%CD%\\target-docker:/app/target" playwright-test-image
+                '''
+            }
+        }
     }
 
     post {
         always {
             junit allowEmptyResults: true,
-                  testResults: '**/target/surefire-reports/*.xml'
+                  testResults: '**/target-docker/surefire-reports/*.xml'
 
             echo 'Playwright execution completed'
         }
@@ -92,4 +70,4 @@ pipeline {
             echo 'Playwright test execution failed!'
         }
     }
-    }
+}
