@@ -1,4 +1,4 @@
-pipeline {
+pipeline {              
     agent any
 
     tools {
@@ -50,8 +50,6 @@ pipeline {
 
         		bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
     		}
-		}
-   			 }
 		}
         
 		stage('Docker Image Build') {
