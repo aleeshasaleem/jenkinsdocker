@@ -70,9 +70,7 @@ pipeline {
 
            			 "C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%CD%\\target-docker:/app/target" playwright-test-image
         		'''
-    	}
-}
-		    }
+ 		    }
 		   
 		}   
         
@@ -94,4 +92,4 @@ pipeline {
             echo 'Playwright test execution failed!'
         }
     }
-}
+    }
